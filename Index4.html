@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>ALDIANO VVIP CALCULATOR 2.0</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg:#090b12;
+  --panel:#121725;
+  --panel2:#1b2232;
+  --btn:#202a3b;
+  --text:#f4f6ff;
+  --muted:#8b97ac;
+  --accent:#ff365f;
+  --accent2:#ff7955;
+  --border:#ffffff12;
+  --shadow:#0008;
+}
+
+body.light {
+  --bg:#eef1f8;
+  --panel:#ffffff;
+  --panel2:#edf0f8;
+  --btn:#e4e9f3;
+  --text:#20263a;
+  --muted:#707b91;
+  --accent:#e62955;
+  --accent2:#f26d48;
+  --border:#20263a16;
+  --shadow:#64748b22;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  background:
+    radial-gradient(circle at 10% 5%,#ff365f18,transparent 30%),
+    radial-gradient(circle at 90% 90%,#ff795518,transparent 30%),
+    var(--bg);
+  color:var(--text);
+  font-family:Poppins,sans-serif;
+  min-height:100vh;
+  padding:22px 14px 45px;
+  transition:.3s;
+}
+
+button,input,select {
+  font-family:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+.app {
+  width:100%;
+  max-width:1100px;
+  margin:auto;
+}
+
+.header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.brand {
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.brand span {
+  color:var(--accent);
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:3px;
+  margin-top:4px;
+}
+
+.header-actions {
+  display:flex;
+  gap:9px;
+}
+
+.icon-btn {
+  padding:10px 15px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  color:var(--text);
+  background:var(--panel);
+  font-size:12px;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:1.35fr .8fr;
+  gap:20px;
+  align-items:start;
+}
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:20px;
+  box-shadow:0 20px 55px var(--shadow);
+}
+
+.display {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:22px;
+  min-height:135px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:flex-end;
+  margin-bottom:17px;
+  overflow:hidden;
+}
+
+.expression {
+  width:100%;
+  background:transparent;
+  border:none;
+  outline:none;
+  color:var(--muted);
+  text-align:right;
+  font-size:17px;
+  min-width:0;
+}
+
+.result {
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(27px,6vw,42px);
+  color:var(--accent);
+  font-weight:700;
+  margin-top:13px;
+  overflow-wrap:anywhere;
+  max-width:100%;
+}
+
+.status {
+  color:var(--muted);
+  font-size:10px;
+  margin-bottom:8px;
+}
+
+.scientific {
+  display:none;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+  margin-bottom:12px;
+}
+
+.scientific.show {
+  display:grid;
+}
+
+.keys {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+
+.key {
+  border:1px solid var(--border);
+  border-radius:15px;
+  height:62px;
+  color:var(--text);
+  background:linear-gradient(145deg,var(--btn),var(--panel2));
+  font-size:18px;
+  font-weight:500;
+  transition:.15s;
+  box-shadow:0 5px 12px var(--shadow);
+}
+
+.key:hover {
+  border-color:var(--accent);
+  transform:translateY(-2px);
+}
+
+.key:active {
+  transform:scale(.94);
+}
+
+.key.op {
+  color:var(--accent);
+  background:#ff365f14;
+}
+
+.key.special {
+  font-size:12px;
+  color:var(--accent2);
+}
+
+.key.equal {
+  background:linear-gradient(135deg,var(--accent),#d51e49);
+  color:white;
+  font-size:24px;
+}
+
+.key.zero {
+  grid-column:span 2;
+}
+
+.tool-tabs {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+  margin-bottom:18px;
+}
+
+.tab {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--muted);
+  border-radius:12px;
+  padding:12px 5px;
+  font-size:11px;
+}
+
+.tab.active {
+  color:white;
+  background:linear-gradient(135deg,var(--accent),#c51c4b);
+}
+
+.tool-page {
+  display:none;
+}
+
+.tool-page.active {
+  display:block;
+}
+
+.tool-title {
+  font-size:16px;
+  margin-bottom:15px;
+}
+
+.field {
+  margin-bottom:13px;
+}
+
+.field label {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:7px;
+}
+
+.field input,.field select {
+  width:100%;
+  padding:13px;
+  border-radius:11px;
+  outline:none;
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--text);
+  font-size:13px;
+}
+
+.action {
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:12px;
+  color:white;
+  background:linear-gradient(135deg,var(--accent),#d51e49);
+  font-weight:600;
+  margin-top:8px;
+}
+
+.output {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:17px;
+  margin-top:14px;
+  overflow-wrap:anywhere;
+}
+
+.output small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.output strong {
+  display:block;
+  font-size:23px;
+  color:var(--accent);
+  margin-top:7px;
+}
+
+.history-list {
+  max-height:380px;
+  overflow:auto;
+}
+
+.history-item {
+  padding:12px 3px;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
+}
+
+.history-item div {
+  color:var(--muted);
+  margin-bottom:5px;
+}
+
+.history-item strong {
+  color:var(--accent);
+}
+
+.history-item button {
+  float:right;
+  border:0;
+  color:var(--muted);
+  background:transparent;
+}
+
+.empty {
+  color:var(--muted);
+  text-align:center;
+  font-size:12px;
+  padding:30px 5px;
+}
+
+.graph-canvas {
+  width:100%;
+  height:280px;
+  display:block;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:14px;
+  margin-top:15px;
+}
+
+.graph-note {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.7;
+  margin-top:12px;
+}
+
+.footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:3px;
+  margin-top:25px;
+}
+
+@media(max-width:760px) {
+  .layout {
+    grid-template-columns:1fr;
+  }
+
+  .panel {
+    padding:15px;
+  }
+
+  .key {
+    height:58px;
+  }
+}
+
+@media(max-width:380px) {
+  .key {
+    height:52px;
+    font-size:15px;
+  }
+
+  .keys {
+    gap:7px;
+  }
+
+  .scientific {
+    gap:5px;
+  }
+
+  .scientific .key {
+    font-size:11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="header">
+  <div>
+    <div class="brand">ALDIANO<span>.</span> CALCULATOR</div>
+    <div class="subtitle">VVIP ULTIMATE EDITION 2.0</div>
+  </div>
+
+  <div class="header-actions">
+    <button class="icon-btn" onclick="toggleTheme()">◐ THEME</button>
+    <button class="icon-btn" onclick="clearAll()">AC RESET</button>
+  </div>
+</header>
+
+<div class="layout">
+
+<!-- MAIN CALCULATOR -->
+<main class="panel">
+
+  <div class="display">
+    <div class="status" id="status">READY TO CALCULATE</div>
+    <input id="expression" class="expression"
+      value="" placeholder="Masukkan perhitungan..."
+      autocomplete="off" spellcheck="false">
+    <div class="result" id="result">0</div>
+  </div>
+
+  <button class="icon-btn" style="width:100%;margin-bottom:12px"
+    onclick="toggleScientific()">
+    ∑ SCIENTIFIC MODE
+  </button>
+
+  <div class="scientific" id="scientific">
+    <button class="key special" onclick="insert('sin(')">sin</button>
+    <button class="key special" onclick="insert('cos(')">cos</button>
+    <button class="key special" onclick="insert('tan(')">tan</button>
+    <button class="key special" onclick="insert('log(')">log</button>
+    <button class="key special" onclick="insert('ln(')">ln</button>
+
+    <button class="key special" onclick="insert('sqrt(')">√</button>
+    <button class="key special" onclick="insert('^2')">x²</button>
+    <button class="key special" onclick="insert('^')">xʸ</button>
+    <button class="key special" onclick="insert('pi')">π</button>
+    <button class="key special" onclick="insert('e')">e</button>
+
+    <button class="key special" onclick="insert('abs(')">abs</button>
+    <button class="key special" onclick="insert('(')">(</button>
+    <button class="key special" onclick="insert(')')">)</button>
+    <button class="key special" onclick="insert('!')">!</button>
+    <button class="key special" onclick="insert('/100')">%</button>
+  </div>
+
+  <div class="keys">
+    <button class="key special" onclick="clearAll()">AC</button>
+    <button class="key special" onclick="deleteLast()">DEL</button>
+    <button class="key special" onclick="insert('/100')">%</button>
+    <button class="key op" onclick="insert('/')">÷</button>
+
+    <button class="key" onclick="insert('7')">7</button>
+    <button class="key" onclick="insert('8')">8</button>
+    <button class="key" onclick="insert('9')">9</button>
+    <button class="key op" onclick="insert('*')">×</button>
+
+    <button class="key" onclick="insert('4')">4</button>
+    <button class="key" onclick="insert('5')">5</button>
+    <button class="key" onclick="insert('6')">6</button>
+    <button class="key op" onclick="insert('-')">−</button>
+
+    <button class="key" onclick="insert('1')">1</button>
+    <button class="key" onclick="insert('2')">2</button>
+    <button class="key" onclick="insert('3')">3</button>
+    <button class="key op" onclick="insert('+')">+</button>
+
+    <button class="key special" onclick="insert('(-1)*')">±</button>
+    <button class="key zero" onclick="insert('0')">0</button>
+    <button class="key" onclick="insert('.')">.</button>
+    <button class="key equal" onclick="calculate()">=</button>
+  </div>
+
+</main>
+
+<!-- TOOLS -->
+<aside class="panel">
+
+  <div class="tool-tabs">
+    <button class="tab active" onclick="showTool('history',this)">◷ HISTORY</button>
+    <button class="tab" onclick="showTool('converter',this)">⇄ CONVERT</button>
+    <button class="tab" onclick="showTool('graph',this)">⌁ GRAPH</button>
+    <button class="tab" onclick="showTool('percent',this)">％ PERCENT</button>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="tool-page active" id="history">
+    <h3 class="tool-title">Calculation History</h3>
+    <div class="history-list" id="historyList"></div>
+    <button class="action" onclick="clearHistory()">CLEAR HISTORY</button>
+  </div>
+
+  <!-- CONVERTER -->
+  <div class="tool-page" id="converter">
+    <h3 class="tool-title">Unit Converter</h3>
+
+    <div class="field">
+      <label>Jenis konversi</label>
+      <select id="category" onchange="updateUnits()">
+        <option value="length">Panjang</option>
+        <option value="weight">Berat</option>
+        <option value="temperature">Suhu</option>
+        <option value="currency">Mata uang manual</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Nilai</label>
+      <input type="number" id="convertValue" value="1">
+    </div>
+
+    <div class="field">
+      <label>Dari</label>
+      <select id="fromUnit"></select>
+    </div>
+
+    <div class="field">
+      <label>Ke</label>
+      <select id="toUnit"></select>
+    </div>
+
+    <button class="action" onclick="convertUnit()">CONVERT NOW</button>
+
+    <div class="output">
+      <small>HASIL KONVERSI</small>
+      <strong id="convertResult">0</strong>
+    </div>
+
+    <p class="graph-note">
+      Untuk konversi mata uang, masukkan nilai tukar sendiri
+      berdasarkan kurs yang ingin digunakan.
+    </p>
+  </div>
+
+  <!-- GRAPH -->
+  <div class="tool-page" id="graph">
+    <h3 class="tool-title">Function Graph</h3>
+
+    <div class="field">
+      <label>Fungsi y = f(x)</label>
+      <input id="graphFunction" value="x^2"
+        placeholder="Contoh: sin(x), x^2, sqrt(x)">
+    </div>
+
+    <button class="action" onclick="drawGraph()">DRAW GRAPH</button>
+
+    <canvas id="graphCanvas" class="graph-canvas"
+      width="700" height="350"></canvas>
+
+    <p class="graph-note">
+      Contoh: x^2, sin(x), cos(x), tan(x), sqrt(x),
+      log(x), ln(x), 2*x+3. Sumbu X menggunakan rentang
+      -10 sampai 10.
+    </p>
+  </div>
+
+  <!-- PERCENT -->
+  <div class="tool-page" id="percent">
+    <h3 class="tool-title">Percentage Calculator</h3>
+
+    <div class="field">
+      <label>Persentase (%)</label>
+      <input id="percentValue" type="number" value="20">
+    </div>
+
+    <div class="field">
+      <label>Dari angka</label>
+      <input id="percentBase" type="number" value="500">
+    </div>
+
+    <button class="action" onclick="calculatePercent()">CALCULATE</button>
+
+    <div class="output">
+      <small>HASIL PERSENTASE</small>
+      <strong id="percentResult">100</strong>
+    </div>
+  </div>
+
+</aside>
+</div>
+
+<div class="footer">
+  ALDIANO DIGITAL LAB • VVIP 2.0 • 2026
+</div>
+
+</div>
+
+<script>
+
+// =================================
+// 1. MAIN CALCULATOR
+// =================================
+
+const expression = document.getElementById('expression');
+const resultDisplay = document.getElementById('result');
+
+function insert(value) {
+  const start = expression.selectionStart;
+  const end = expression.selectionEnd;
+
+  const before = expression.value.slice(0,start);
+  const after = expression.value.slice(end);
+
+  expression.value = before + value + after;
+
+  expression.focus();
+
+  const position = start + value.length;
+  expression.setSelectionRange(position,position);
+}
+
+function clearAll() {
+  expression.value = '';
+  resultDisplay.textContent = '0';
+  document.getElementById('status').textContent =
+    'READY TO CALCULATE';
+}
+
+function deleteLast() {
+  const start = expression.selectionStart;
+  const end = expression.selectionEnd;
+
+  if(start === end && start > 0) {
+    expression.value =
+      expression.value.slice(0,start-1) +
+      expression.value.slice(end);
+
+    expression.setSelectionRange(start-1,start-1);
+  } else {
+    expression.value =
+      expression.value.slice(0,start) +
+      expression.value.slice(end);
+
+    expression.setSelectionRange(start,start);
+  }
+
+  expression.focus();
+}
+
+function toggleScientific() {
+  document.getElementById('scientific')
+    .classList.toggle('show');
+}
+
+// =================================
+// 2. SAFE MATHEMATICAL PARSER
+// =================================
+
+function evaluateMath(input, xValue = null) {
+
+  const tokens = input.match(
+    /(?:\d+\.?\d*|\.\d+)|(?:[a-zA-Z]+)|(?:[+\-*/^()%!])/g
+  );
+
+  if(!tokens || tokens.join('') !== input.replace(/\s/g,'')) {
+    throw Error('Format matematika tidak valid');
+  }
+
+  let pos = 0;
+
+  function peek() {
+    return tokens[pos];
+  }
+
+  function take() {
+    return tokens[pos++];
+  }
+
+  function expressionRule() {
+    let value = term();
+
+    while(peek() === '+' || peek() === '-') {
+      const op = take();
+      const right = term();
+
+      value = op === '+' ? value + right : value - right;
+    }
+
+    return value;
+  }
+
+  function term() {
+    let value = unary();
+
+    while(['*','/','%'].includes(peek())) {
+      const op = take();
+      const right = unary();
+
+      if(op === '*') value *= right;
+
+      if(op === '/') {
+        if(right === 0) throw Error('Tidak bisa membagi nol');
+        value /= right;
+      }
+
+      if(op === '%') {
+        if(right === 0) throw Error('Modulo nol tidak valid');
+        value %= right;
+      }
+    }
+
+    return value;
+  }
+
+  function unary() {
+    if(peek() === '+') {
+      take();
+      return unary();
+    }
+
+    if(peek() === '-') {
+      take();
+      return -unary();
+    }
+
+    return power();
+  }
+
+  function power() {
+    let value = primary();
+
+    if(peek() === '^') {
+      take();
+      value = Math.pow(value,unary());
+    }
+
+    while(peek() === '!') {
+      take();
+
+      if(!Number.isInteger(value) || value < 0 || value > 170) {
+        throw Error('Faktorial membutuhkan bilangan bulat 0–170');
+      }
+
+      let factorial = 1;
+
+      for(let i=2;i<=value;i++) factorial *= i;
+
+      value = factorial;
+    }
+
+    return value;
+  }
+
+  function primary() {
+    const token = take();
+
+    if(token === undefined) throw Error('Ekspresi belum lengkap');
+
+    if(token === '(') {
+      const value = expressionRule();
+
+      if(take() !== ')') throw Error('Kurung belum ditutup');
+
+      return value;
+    }
+
+    if(/^(?:\d+\.?\d*|\.\d+)$/.test(token)) {
+      return Number(token);
+    }
+
+    if(token === 'x') {
+      if(xValue === null) throw Error('x hanya untuk grafik');
+      return xValue;
+    }
+
+    if(token === 'pi') return Math.PI;
+    if(token === 'e') return Math.E;
+
+    const functions = {
+      sin: v => Math.sin(v*Math.PI/180),
+      cos: v => Math.cos(v*Math.PI/180),
+      tan: v => Math.tan(v*Math.PI/180),
+      sqrt: v => {
+        if(v < 0) throw Error('Akar negatif tidak real');
+        return Math.sqrt(v);
+      },
+      log: v => {
+        if(v <= 0) throw Error('Log membutuhkan angka positif');
+        return Math.log10(v);
+      },
+      ln: v => {
+        if(v <= 0) throw Error('Ln membutuhkan angka positif');
+        return Math.log(v);
+      },
+      abs: v => Math.abs(v)
+    };
+
+    if(functions[token]) {
+      if(take() !== '(') throw Error('Gunakan format fungsi(...)');
+
+      const argument = expressionRule();
+
+      if(take() !== ')') throw Error('Kurung fungsi belum ditutup');
+
+      return functions[token](argument);
+    }
+
+    throw Error('Simbol tidak dikenal: ' + token);
+  }
+
+  const answer = expressionRule();
+
+  if(pos !== tokens.length) {
+    throw Error('Periksa kembali ekspresi');
+  }
+
+  if(!Number.isFinite(answer)) {
+    throw Error('Hasil tidak terdefinisi');
+  }
+
+  return Number(answer.toPrecision(12));
+}
+
+function calculate() {
+  const input = expression.value.trim();
+
+  if(!input) return;
+
+  try {
+    const answer = evaluateMath(input);
+
+    resultDisplay.textContent = format(answer);
+
+    document.getElementById('status').textContent =
+      'CALCULATION SUCCESS';
+
+    saveHistory(input,format(answer));
+
+  } catch(error) {
+    resultDisplay.textContent = 'ERROR';
+
+    document.getElementById('status').textContent =
+      error.message;
+  }
+}
+
+function format(number) {
+  return Number(number.toPrecision(12)).toLocaleString(
+    'en-US',
+    {maximumFractionDigits:10}
+  );
+}
+
+// KEYBOARD
+document.addEventListener('keydown',event => {
+
+  if(event.target === expression) {
+
+    if(event.key === 'Enter') {
+      event.preventDefault();
+      calculate();
+    }
+
+    if(event.key === 'Escape') clearAll();
+
+    return;
+  }
+
+  if(/^[0-9]$/.test(event.key)) insert(event.key);
+  else if(['+','-','*','/','^','(',')','.','%'].includes(event.key))
+    insert(event.key);
+  else if(event.key === 'Enter') calculate();
+  else if(event.key === 'Backspace') deleteLast();
+  else if(event.key === 'Escape') clearAll();
+});
+
+// =================================
+// 3. HISTORY WITH LOCAL STORAGE
+// =================================
+
+let historyData = [];
+
+try {
+  const saved = JSON.parse(localStorage.getItem('aldianoHistory') || '[]');
+
+  if(Array.isArray(saved)) {
+    historyData = saved.slice(0,50);
+  }
+} catch {
+  historyData = [];
+}
+
+function saveHistory(input,answer) {
+  historyData.unshift({
+    input,
+    answer,
+    time:new Date().toLocaleTimeString()
+  });
+
+  historyData = historyData.slice(0,50);
+
+  try {
+    localStorage.setItem(
+      'aldianoHistory',
+      JSON.stringify(historyData)
+    );
+  } catch {}
+
+  renderHistory();
+}
+
+function renderHistory() {
+  const list = document.getElementById('historyList');
+  list.replaceChildren();
+
+  if(historyData.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.textContent = 'Belum ada perhitungan.';
+    list.appendChild(empty);
+    return;
+  }
+
+  historyData.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'history-item';
+
+    const exp = document.createElement('div');
+    exp.textContent = item.input + ' • ' + item.time;
+
+    const answer = document.createElement('strong');
+    answer.textContent = '= ' + item.answer;
+
+    const use = document.createElement('button');
+    use.textContent = 'USE';
+    use.onclick = () => {
+      expression.value = item.input;
+      resultDisplay.textContent = item.answer;
+    };
+
+    row.append(exp,answer,use);
+    list.appendChild(row);
+  });
+}
+
+function clearHistory() {
+  historyData = [];
+
+  try {
+    localStorage.removeItem('aldianoHistory');
+  } catch {}
+
+  renderHistory();
+}
+
+renderHistory();
+
+// =================================
+// 4. THEME
+// =================================
+
+function toggleTheme() {
+  document.body.classList.toggle('light');
+
+  try {
+    localStorage.setItem(
+      'aldianoTheme',
+      document.body.classList.contains('light') ? 'light' : 'dark'
+    );
+  } catch {}
+
+  drawGraph();
+}
+
+try {
+  if(localStorage.getItem('aldianoTheme') === 'light') {
+    document.body.classList.add('light');
+  }
+} catch {}
+
+// =================================
+// 5. NAVIGATION
+// =================================
+
+function showTool(id,button) {
+
+  document.querySelectorAll('.tool-page')
+    .forEach(page => page.classList.remove('active'));
+
+  document.querySelectorAll('.tab')
+    .forEach(tab => tab.classList.remove('active'));
+
+  document.getElementById(id).classList.add('active');
+  button.classList.add('active');
+
+  if(id === 'graph') {
+    setTimeout(drawGraph,50);
+  }
+}
+
+// =================================
+// 6. UNIT CONVERTER
+// =================================
+
+const units = {
+  length: {
+    m:1,
+    km:1000,
+    cm:.01,
+    mm:.001,
+    mile:1609.344,
+    ft:.3048,
+    inch:.0254
+  },
+
+  weight: {
+    kg:1,
+    g:.001,
+    mg:.000001,
+    ton:1000,
+    lb:.45359237
+  },
+
+  currency: {
+    IDR:1,
+    USD:16000,
+    EUR:17500,
+    SGD:12000,
+    JPY:105,
+    MYR:3700,
+    GBP:21000
+  }
+};
+
+function updateUnits() {
+  const category = document.getElementById('category').value;
+
+  let options;
+
+  if(category === 'temperature') {
+    options = ['Celsius','Fahrenheit','Kelvin'];
+  } else {
+    options = Object.keys(units[category]);
+  }
+
+  const from = document.getElementById('fromUnit');
+  const to = document.getElementById('toUnit');
+
+  from.replaceChildren();
+  to.replaceChildren();
+
+  options.forEach((unit,index) => {
+    from.add(new Option(unit,unit));
+    to.add(new Option(unit,unit));
+  });
+
+  if(options.length > 1) to.selectedIndex = 1;
+}
+
+function convertUnit() {
+  const category = document.getElementById('category').value;
+  const value = Number(document.getElementById('convertValue').value);
+
+  const from = document.getElementById('fromUnit').value;
+  const to = document.getElementById('toUnit').value;
+
+  if(!Number.isFinite(value)) {
+    document.getElementById('convertResult').textContent = 'Input tidak valid';
+    return;
+  }
+
+  let answer;
+
+  if(category === 'temperature') {
+
+    let celsius;
+
+    if(from === 'Celsius') celsius = value;
+    if(from === 'Fahrenheit') celsius = (value-32)*5/9;
+    if(from === 'Kelvin') celsius = value-273.15;
+
+    if(to === 'Celsius') answer = celsius;
+    if(to === 'Fahrenheit') answer = celsius*9/5+32;
+    if(to === 'Kelvin') answer = celsius+273.15;
+
+  } else {
+    answer = value * units[category][from] / units[category][to];
+  }
+
+  document.getElementById('convertResult').textContent =
+    format(answer) + ' ' + to;
+}
+
+document.getElementById('category')
+  .addEventListener('change',updateUnits);
+
+updateUnits();
+
+// =================================
+// 7. PERCENTAGE
+// =================================
+
+function calculatePercent() {
+  const percent = Number(document.getElementById('percentValue').value);
+  const base = Number(document.getElementById('percentBase').value);
+
+  if(!Number.isFinite(percent) || !Number.isFinite(base)) {
+    document.getElementById('percentResult').textContent = 'Input tidak valid';
+    return;
+  }
+
+  const answer = percent / 100 * base;
+
+  document.getElementById('percentResult').textContent =
+    format(answer);
+}
+
+// =================================
+// 8. FUNCTION GRAPH
+// =================================
+
+function drawGraph() {
+
+  const canvas = document.getElementById('graphCanvas');
+  const ctx = canvas.getContext('2d');
+
+  const width = canvas.width;
+  const height = canvas.height;
+
+  const dark = !document.body.classList.contains('light');
+
+  const bg = dark ? '#090b12' : '#ffffff';
+  const grid = dark ? '#293143' : '#dce2ee';
+  const axis = dark ? '#9ba7bd' : '#566078';
+  const line = dark ? '#ff5274' : '#dc2855';
+
+  ctx.clearRect(0,0,width,height);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0,0,width,height);
+
+  const minX = -10;
+  const maxX = 10;
+  const minY = -10;
+  const maxY = 10;
+
+  const px = x => (x-minX)/(maxX-minX)*width;
+  const py = y => height-(y-minY)/(maxY-minY)*height;
+
+  // GRID
+  ctx.strokeStyle = grid;
+  ctx.lineWidth = 1;
+
+  for(let x=-10;x<=10;x++) {
+    ctx.beginPath();
+    ctx.moveTo(px(x),0);
+    ctx.lineTo(px(x),height);
+    ctx.stroke();
+  }
+
+  for(let y=-10;y<=10;y++) {
+    ctx.beginPath();
+    ctx.moveTo(0,py(y));
+    ctx.lineTo(width,py(y));
+    ctx.stroke();
+  }
+
+  // AXES
+  ctx.strokeStyle = axis;
+  ctx.lineWidth = 2;
+
+  ctx.beginPath();
+  ctx.moveTo(0,py(0));
+  ctx.lineTo(width,py(0));
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(px(0),0);
+  ctx.lineTo(px(0),height);
+  ctx.stroke();
+
+  // LABELS
+  ctx.fillStyle = axis;
+  ctx.font = '12px Arial';
+
+  for(let i=-10;i<=10;i+=2) {
+    if(i !== 0) {
+      ctx.fillText(i,px(i)+3,py(0)-7);
+      ctx.fillText(i,px(0)+7,py(i)-3);
+    }
+  }
+
+  const fn = document.getElementById('graphFunction').value.trim();
+
+  ctx.strokeStyle = line;
+  ctx.lineWidth = 3;
+  ctx.shadowColor = line;
+  ctx.shadowBlur = 8;
+
+  ctx.beginPath();
+
+  let started = false;
+  let previousY = null;
+
+  for(let i=0;i<=width;i++) {
+
+    const x = minX + i/width*(maxX-minX);
+
+    try {
+      const y = evaluateMath(fn,x);
+
+      if(!Number.isFinite(y) || Math.abs(y)>100) {
+        started = false;
+        previousY = null;
+        continue;
+      }
+
+      const screenY = py(y);
+
+      if(previousY !== null && Math.abs(screenY-previousY)>height/2) {
+        started = false;
+      }
+
+      if(!started) {
+        ctx.moveTo(i,screenY);
+        started = true;
+      } else {
+        ctx.lineTo(i,screenY);
+      }
+
+      previousY = screenY;
+
+    } catch {
+      started = false;
+      previousY = null;
+    }
+  }
+
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+}
+
+// Initial graph
+drawGraph();
+
+</script>
+</body>
+</html>
