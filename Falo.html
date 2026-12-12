@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALDIANO ANIME LOVE</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: radial-gradient(circle, #54234f, #170e2e, #090817);
+}
+
+/* Background */
+.stars {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#ffb4e1 1px, transparent 1px);
+  background-size: 50px 50px, 90px 90px;
+  animation: stars 20s linear infinite;
+}
+
+@keyframes stars {
+  to { transform: translateY(100px); }
+}
+
+/* Container */
+.container {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 450px;
+  margin: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 30px 20px;
+  text-align: center;
+  border-radius: 30px;
+  border: 1px solid #ffffff66;
+  background: #ffffff19;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 50px #ff66b477;
+}
+
+/* 3D Heart */
+.heart {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin: 30px auto;
+  background: linear-gradient(135deg, #ffb4e1, #ff168e, #b90067);
+  transform: rotate(-45deg);
+  animation: beat 1.2s infinite;
+  box-shadow: 0 0 35px #ff168e;
+  border-radius: 12px;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -50px;
+}
+
+.heart::after {
+  left: 50px;
+}
+
+@keyframes beat {
+  0%,100% {
+    transform: rotate(-45deg) scale(1);
+  }
+  50% {
+    transform: rotate(-45deg) scale(1.2);
+  }
+}
+
+/* Text */
+h1 {
+  font-size: 32px;
+  color: #ffd6ed;
+  text-shadow: 0 0 15px #ff55ad;
+}
+
+p {
+  margin-top: 15px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* Buttons */
+button {
+  margin-top: 20px;
+  padding: 13px 23px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #ffb4df, #ff55a9);
+  color: #57103e;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px #ff9bd2;
+}
+
+/* Floating hearts */
+.floating {
+  position: fixed;
+  bottom: -50px;
+  animation: fly 7s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes fly {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Butterfly */
+.butterfly {
+  position: fixed;
+  font-size: 30px;
+  animation: butterfly 8s infinite alternate ease-in-out;
+}
+
+@keyframes butterfly {
+  0% { transform: translate(0,0) rotate(-15deg); }
+  50% { transform: translate(80px,-100px) rotate(20deg); }
+  100% { transform: translate(-50px,70px) rotate(-10deg); }
+}
+
+/* Letter */
+#letter {
+  display: none;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 20px;
+  background: #ffffff25;
+  animation: show 1s;
+}
+
+@keyframes show {
+  from { opacity: 0; transform: scale(.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.footer {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #ffd6ed;
+}
+
+@media(max-width:480px) {
+  h1 { font-size: 27px; }
+  .container { padding: 25px 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="butterfly" style="top:15%;left:10%">🦋</div>
+<div class="butterfly" style="top:65%;right:10%">🦋</div>
+
+<div class="container">
+
+  <div class="heart"></div>
+
+  <h1>For You, Adel 💗</h1>
+
+  <p>
+    Di antara jutaan bintang di langit,
+    kamu adalah salah satu keindahan
+    yang membuat dunia terasa istimewa. 🌸
+  </p>
+
+  <button onclick="openLetter()">
+    Buka Surat Cinta 💌
+  </button>
+
+  <div id="letter">
+    <h2>Dear Adel ❤️</h2>
+    <p>
+      Semoga senyummu selalu bersinar,
+      harimu selalu indah,
+      dan kebahagiaan selalu menyertaimu.
+      <br><br>
+      With Love,<br>
+      <b>Aldiano 💗</b>
+    </p>
+  </div>
+
+  <div class="footer">
+    CREATED WITH LOVE BY ALDIANO
+  </div>
+
+</div>
+
+<script>
+
+// Membuat hati terbang otomatis
+function createHeart() {
+  const heart = document.createElement("div");
+
+  heart.className = "floating";
+
+  const icons = ["💗","💖","💕","❤️","🌸","✨"];
+
+  heart.innerHTML =
+    icons[Math.floor(Math.random() * icons.length)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (20 + Math.random() * 25) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 9000);
+}
+
+// Animasi berjalan otomatis
+setInterval(createHeart, 300);
+
+// Surat cinta
+function openLetter() {
+  document.getElementById("letter").style.display = "block";
+
+  for(let i = 0; i < 40; i++) {
+    setTimeout(createHeart, i * 50);
+  }
+}
+
+</script>
+
+</body>
+</html>
