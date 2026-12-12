@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALDIANO LOVE ❤️</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:Arial,sans-serif;
+  color:white;
+  background:linear-gradient(-45deg,#ff4f9a,#c850c0,#ff9ecb,#8e44ad);
+  background-size:400% 400%;
+  animation:bg 10s infinite;
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.card{
+  width:90%;
+  max-width:420px;
+  padding:30px 22px;
+  text-align:center;
+  border:1px solid #ffffff80;
+  border-radius:30px;
+  background:#ffffff25;
+  backdrop-filter:blur(15px);
+  box-shadow:0 0 50px #ffb6df80;
+  z-index:5;
+  animation:appear 2s ease;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:scale(.5)}
+  to{opacity:1;transform:scale(1)}
+}
+
+.mainheart{
+  font-size:90px;
+  animation:beat 1s infinite;
+  filter:drop-shadow(0 0 20px #ff006a);
+}
+
+@keyframes beat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.25)}
+}
+
+h1{
+  margin:15px 0;
+  text-shadow:0 0 15px white;
+}
+
+p{line-height:1.8}
+
+button{
+  padding:12px 24px;
+  border:none;
+  border-radius:30px;
+  margin:10px 5px 0;
+  background:white;
+  color:#e83e8c;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.floating{
+  position:absolute;
+  bottom:-60px;
+  pointer-events:none;
+  animation:fly linear forwards;
+  z-index:2;
+}
+
+@keyframes fly{
+  0%{transform:translateY(0) rotate(0);opacity:0}
+  15%{opacity:1}
+  100%{transform:translateY(-120vh) rotate(360deg);opacity:0}
+}
+
+.butterfly{
+  position:absolute;
+  font-size:35px;
+  animation:butterfly 7s infinite alternate ease-in-out;
+  z-index:1;
+}
+
+@keyframes butterfly{
+  0%{transform:translate(0,0) rotate(-15deg)}
+  50%{transform:translate(70px,-100px) rotate(15deg)}
+  100%{transform:translate(-40px,70px) rotate(-10deg)}
+}
+
+.star{
+  position:absolute;
+  animation:shine 1.5s infinite alternate;
+}
+
+@keyframes shine{
+  from{opacity:.2;transform:scale(.5)}
+  to{opacity:1;transform:scale(1.5)}
+}
+
+#letter{
+  display:none;
+  margin-top:15px;
+  padding:15px;
+  border-radius:15px;
+  background:#ffffff35;
+  animation:appear 1s;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="butterfly" style="top:10%;left:10%">🦋</div>
+<div class="butterfly" style="top:65%;right:10%">🦋</div>
+<div class="butterfly" style="top:30%;right:20%">🦋</div>
+
+<div class="card">
+  <div class="mainheart">💗</div>
+
+  <h1>For You, All 🌷</h1>
+
+  <p>
+    Ada sesuatu yang ingin aku sampaikan...
+    <br>
+    Kamu adalah seseorang yang istimewa.
+    Semoga senyummu selalu menghiasi harimu. ❤️
+  </p>
+
+  <button onclick="openLetter()">
+    Buka Surat 💌
+  </button>
+
+  <button onclick="toggleMusic()" id="musicBtn">
+    ♫ Play Music
+  </button>
+
+  <div id="letter">
+    <h2>Dear All 💖</h2>
+    <p>
+      Terima kasih sudah menjadi seseorang
+      yang begitu istimewa.
+      <br><br>
+      Semoga hari-harimu selalu indah,
+      penuh kebahagiaan dan cinta.
+      <br><br>
+      With Love,<br>
+      <b>Aldiano ❤️</b>
+    </p>
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function createHeart(){
+  const h=document.createElement("div");
+  h.className="floating";
+
+  const emojis=["💗","💖","💕","❤️","💘","🌸","✨"];
+  h.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(20+Math.random()*30)+"px";
+  h.style.animationDuration=(4+Math.random()*5)+"s";
+
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),9000);
+}
+
+// Animasi berjalan otomatis
+setInterval(createHeart,250);
+
+function openLetter(){
+  document.getElementById("letter").style.display="block";
+  for(let i=0;i<50;i++){
+    setTimeout(createHeart,i*30);
+  }
+}
+
+let playing=false;
+
+function toggleMusic(){
+  const music=document.getElementById("music");
+  const btn=document.getElementById("musicBtn");
+
+  if(!playing){
+    music.play().then(()=>{
+      playing=true;
+      btn.innerHTML="♫ Pause Music";
+    }).catch(()=>{
+      alert("Tambahkan file music.mp3 ke folder website.");
+    });
+  }else{
+    music.pause();
+    playing=false;
+    btn.innerHTML="♫ Play Music";
+  }
+}
+
+// Bintang otomatis
+for(let i=0;i<35;i++){
+  const s=document.createElement("div");
+  s.className="star";
+  s.innerHTML="✦";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.fontSize=(10+Math.random()*15)+"px";
+  s.style.animationDelay=Math.random()*2+"s";
+  document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
